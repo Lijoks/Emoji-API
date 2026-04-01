@@ -3,18 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emoji Search Engine</title>
+    <title>Emoji Search Project</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>🚀 Emoji Explorer</h1>
-        <input type="text" id="search-input" placeholder="Search for an emoji (e.g., smile, fire)...">
-    </header>
+    <section class="hero">
+        <h1>Emoji Search 🚀</h1>
+        <p>A simple emoji search app made with Vanilla JS</p>
+        <input type="text" id="search-input" placeholder="Search for emojis...">
+    </section>
 
-    <main id="emoji-container">
-        </main>
+    <div class="container">
+        <table id="emoji-table">
+            <thead>
+                <tr>
+                    <th>Emoji</th>
+                    <th>Aliases</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody id="emoji-body">
+                </tbody>
+        </table>
+    </div>
 
     <script src="script.js"></script>
 </body>

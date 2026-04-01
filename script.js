@@ -1,56 +1,61 @@
-const emojiContainer = document.getElementById('emoji-container');
+const emojiBody = document.getElementById('emoji-body');
 const searchInput = document.getElementById('search-input');
 
-let emojiList = []; 
+let emojiList = [];
 
+// Fetch data from the URL
 async function fetchEmojis() {
     try {
         const response = await fetch('https://akhil-06.github.io/emoji_project/emojiList.js');
         const dataText = await response.text();
         
-        // This part cleans the .js file string so we can use it as JSON
-        const jsonString = dataText.replace("export const emojiList = ", "").replace("const emojiList = ", "").trim().replace(/;$/, "");
+        // Cleaning the JS file string to turn it into valid JSON
+        const jsonString = dataText
+            .replace("export const emojiList = ", "")
+            .replace("const emojiList = ", "")
+            .trim()
+            .replace(/;$/, "");
+        
         emojiList = JSON.parse(jsonString);
-
-        displayEmojis(emojiList); 
+        
+        // Initial Display
+        renderTable(emojiList);
     } catch (error) {
-        console.error("Error fetching emojis:", error);
+        console.error("Error loading emojis:", error);
     }
 }
 
-//  emoji.emoji and emoji.description
-function displayEmojis(list) {
-    emojiContainer.innerHTML = ''; 
+// Function to render table rows
+function renderTable(data) {
+    emojiBody.innerHTML = ""; // Clear table
 
-    list.forEach(item => {
-        const card = document.createElement('div');
-        card.classList.add('emoji-card');
-        
-        card.onclick = () => {
-            navigator.clipboard.writeText(item.emoji);
-            alert(`Copied ${item.emoji} to clipboard!`);
-        };
+    data.forEach(item => {
+        const row = document.createElement('tr');
 
-        // item.emoji = the icon | item.description = the text name
-        card.innerHTML = `
-            <span>${item.emoji}</span>
-            <p>${item.description}</p>
+        row.innerHTML = `
+            <td class="emoji-char">${item.emoji}</td>
+            <td class="aliases">${item.aliases.join(", ")}</td>
+            <td class="description">${item.description}</td>
         `;
-        emojiContainer.appendChild(card);
+
+        emojiBody.appendChild(row);
     });
 }
 
+// Search/Filter Functionality
+searchInput.addEventListener('keyup', () => {
+    const query = searchInput.value.toLowerCase();
 
-searchInput.addEventListener('keyup', (e) => {
-    const searchValue = e.target.value.toLowerCase();
-
-    const filteredEmojis = emojiList.filter(item => {
-        return item.description.toLowerCase().includes(searchValue) || 
-               item.tags.some(tag => tag.toLowerCase().includes(searchValue)) ||
-               item.aliases.some(alias => alias.toLowerCase().includes(searchValue));
+    const filtered = emojiList.filter(item => {
+        return (
+            item.description.toLowerCase().includes(query) ||
+            item.aliases.some(alias => alias.toLowerCase().includes(query)) ||
+            item.tags.some(tag => tag.toLowerCase().includes(query))
+        );
     });
 
-    displayEmojis(filteredEmojis);
+    renderTable(filtered);
 });
 
-window.onload = fetchEmojis;
+// Start the app
+fetchEmojis();

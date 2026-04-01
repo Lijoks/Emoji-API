@@ -1,57 +1,75 @@
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f4f7f6;
+* {
     margin: 0;
-    text-align: center;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
-header {
-    background: #2d3436;
-    color: white;
-    padding: 2rem;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+body {
+    background-color: #f9f9f9;
+}
+
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
 }
 
 #search-input {
-    width: 60%;
-    padding: 12px 20px;
+    width: 100%;
+    max-width: 600px;
+    padding: 12px;
+    margin-top: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #f2f2f2;
+    text-align: left;
+    padding: 15px;
+    border-bottom: 2px solid #ddd;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
     font-size: 1.1rem;
-    border-radius: 25px;
-    border: none;
-    outline: none;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-#emoji-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 20px;
-    padding: 40px;
+tr:hover {
+    background-color: #fdfdfd;
 }
 
-/* Individual Emoji Card */
-.emoji-card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    transition: transform 0.3s ease; /* Criterion 5: Animation */
+.emoji-char {
+    font-size: 1.5rem;
 }
 
-.emoji-card:hover {
-    transform: translateY(-10px);
-    cursor: pointer;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+.aliases {
+    color: #666;
+    font-size: 0.9rem;
 }
 
-.emoji-card span {
-    font-size: 3rem;
-}
-
-.emoji-card p {
-    margin-top: 10px;
-    color: #636e72;
-    font-weight: bold;
+.description {
+    text-transform: capitalize;
 }
